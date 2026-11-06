@@ -31,15 +31,7 @@ const AboutSection = () => {
                 <div>
                   <h3 className="text-2xl font-bold text-primary mb-4">Who We Are</h3>
                   <p className="text-lg text-foreground leading-relaxed">
-                    Ed- fIRST as an independent leader in advancing academic excellence across school and higher education, is dedicated to empowering educators, leaders, and learners from preschool to beyond. Through targeted teacher capacity-building programs, we strengthen skills in Foundational Literacy, Numeracy, higher order thinking skills, problem solving skills, formative and summative assessments, curriculum design, and innovative pedagogy.
-                  </p>
-                  <p className="text-lg text-foreground leading-relaxed mt-4">
-                    Committed to addressing gender and equity challenges, we integrate cutting-edge interventions, 
-                    including Artificial Intelligence and whole-school assessment strategies, to foster inclusive, 
-                    high-quality learning environments. Our vision—transforming education through AI-driven 
-                    innovation—champions excellence and equity by pioneering adaptive curricula, holistic 
-                    assessments, and inclusive pedagogies, nurturing the whole child and driving lasting, 
-                    equitable impact across the educational spectrum.
+                    Ed-fIRST is an independent leader in advancing academic excellence across school and higher education and is dedicated to empowering educators, leaders and learners the organisation from preschool to beyond. Through targeted teacher capacity-building programs, the organisation strengthens expertise in formative and summative assessments, curriculum design and innovative pedagogy. Committed to addressing gender and equity challenges, we integrate cutting-edge interventions, including Artificial Intelligence and whole-school assessment strategies, to foster inclusive, high-quality learning environments.
                   </p>
                 </div>
               </div>
