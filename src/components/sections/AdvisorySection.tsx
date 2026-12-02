@@ -3,12 +3,12 @@ import { Award, GraduationCap, Users } from "lucide-react";
 
 const AdvisorySection = () => {
   const advisoryMembers = [
-    {
-      name: "Professor Manoj K. Harbola",
-      image: "/edfirst-data/1e0440e1-b322-467c-a356-d9f4a6a5ac21.png",
-      description: "Professor Manoj K. Harbola is a renowned theoretical physicist and faculty member at the Indian Institute of Technology (IIT) Kanpur. With expertise in density functional theory and quantum mechanics, he has made significant contributions to the study of electronic structure in atoms, molecules, and solids. A recipient of the Excellence in Teaching Award at IIT Kanpur, Professor Harbola is also a popular educator through NPTEL and Swayam platforms. His deep academic insight and commitment to scientific education make him a valuable member of our advisory board.",
-      icon: GraduationCap
-    },
+    // {
+    //   name: "Professor Manoj K. Harbola",
+    //   image: "/edfirst-data/1e0440e1-b322-467c-a356-d9f4a6a5ac21.png",
+    //   description: "Professor Manoj K. Harbola is a renowned theoretical physicist and faculty member at the Indian Institute of Technology (IIT) Kanpur. With expertise in density functional theory and quantum mechanics, he has made significant contributions to the study of electronic structure in atoms, molecules, and solids. A recipient of the Excellence in Teaching Award at IIT Kanpur, Professor Harbola is also a popular educator through NPTEL and Swayam platforms. His deep academic insight and commitment to scientific education make him a valuable member of our advisory board.",
+    //   icon: GraduationCap
+    // },
     {
       name: "Professor Gautam Biswas", 
       image: "/edfirst-data/12da7085-2c4e-48ad-9d18-a022e4534ad1.png",
@@ -21,18 +21,18 @@ const AdvisorySection = () => {
       description: "Professor K. C. Patra is a senior faculty member in Civil Engineering at NIT Rourkela, with expertise in Water Resources, Hydraulics, and Fluid Mechanics. A PhD from IIT Kharagpur, he received the Samanta Chandrasekhar Award for his contributions to science and engineering. With over two decades of academic and research experience, he brings valuable technical and strategic insight to our advisory board.",
       icon: Users
     },
-    {
-      name: "Danny Bharat",
-      image: "/edfirst-data/danny-bharat.png",
-      description: "Danny Bharat, Founder & President of Arkimetrix Analytics, brings three decades of CFO and senior finance leadership across organizations ranging from global Fortune 500 companies to high-growth enterprises. A graduate of IIT BHU (Biochemical Engineering) with an MBA from Ivey School of Business, Danny has held senior finance roles at PepsiCo, Wolseley, and other leading organizations spanning manufacturing, distribution, and services sectors. He is known for driving financial transformation, operational excellence, and strategic growth initiatives that bridge finance, operations, and executive leadership.",
-      icon: GraduationCap
-    },
-    {
-      name: "Dr. Navina Jafa",
-      image: "/edfirst-data/navina-jafa.png",
-      description: "Dr. Navina Jafa, acclaimed Kathak dancer, cultural scholar, and Fulbright Scholar, has worked extensively with the Ministry of Tourism, Government of India. She pioneered “Performance Heritage”, blending storytelling with live artistic displays to create immersive cultural experiences. Author of Exhibiting India: Art of Heritage Walks, she has curated journeys for global leaders, royalty, and corporate executives, integrating culture, education, and sustainability to connect grassroots communities with global audiences.",
-      icon: GraduationCap
-    },
+    // {
+    //   name: "Danny Bharat",
+    //   image: "/edfirst-data/danny-bharat.png",
+    //   description: "Danny Bharat, Founder & President of Arkimetrix Analytics, brings three decades of CFO and senior finance leadership across organizations ranging from global Fortune 500 companies to high-growth enterprises. A graduate of IIT BHU (Biochemical Engineering) with an MBA from Ivey School of Business, Danny has held senior finance roles at PepsiCo, Wolseley, and other leading organizations spanning manufacturing, distribution, and services sectors. He is known for driving financial transformation, operational excellence, and strategic growth initiatives that bridge finance, operations, and executive leadership.",
+    //   icon: GraduationCap
+    // },
+    // {
+    //   name: "Dr. Navina Jafa",
+    //   image: "/edfirst-data/navina-jafa.png",
+    //   description: "Dr. Navina Jafa, acclaimed Kathak dancer, cultural scholar, and Fulbright Scholar, has worked extensively with the Ministry of Tourism, Government of India. She pioneered “Performance Heritage”, blending storytelling with live artistic displays to create immersive cultural experiences. Author of Exhibiting India: Art of Heritage Walks, she has curated journeys for global leaders, royalty, and corporate executives, integrating culture, education, and sustainability to connect grassroots communities with global audiences.",
+    //   icon: GraduationCap
+    // },
     {
       name: "Professor Chand Kiran Saluja",
       image: "/edfirst-data/chand-kiran.png",
