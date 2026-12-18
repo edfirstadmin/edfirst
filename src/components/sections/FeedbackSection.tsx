@@ -5,12 +5,14 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const feedbackImages = [
   "/edfirst-data/feedback/feedback_1.png",
-  "/edfirst-data/feedback/feedback_2.png",
-  "/edfirst-data/feedback/feedback_3.png",
   "/edfirst-data/feedback/feedback_4.png",
   "/edfirst-data/feedback/feedback_5.png",
   "/edfirst-data/feedback/feedback_6.png",
   "/edfirst-data/feedback/feedback_7.png",
+  "/edfirst-data/feedback/feedback_8.png",
+  "/edfirst-data/feedback/feedback_9.png",
+  "/edfirst-data/feedback/feedback_10.png",
+  "/edfirst-data/feedback/feedback_11.png",
 ];
 
 const FeedbackSection = () => {

@@ -1,17 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Users, Award, Target, FileText, Languages } from "lucide-react";
+import { Users, Award, Target, Languages } from "lucide-react";
 import { useState } from "react";
-
-const supplementaryImages = [
-  "/edfirst-data/191a6a71-b3f4-4a0c-9054-320c59dacd8e.png",
-  "/edfirst-data/298f05da-de21-4e91-9ec0-952064730f0a.png",
-];
-
-const bilingualImages = [
-  "/edfirst-data/ed426868-d309-4bcf-a37f-a4f4e6ab601c.png",
-  "/edfirst-data/298f05da-de21-4e91-9ec0-952064730f0a.png"
-];
 
 const awarenessImages = [
   "/edfirst-data/awareness/awareness_1.png",
@@ -110,19 +100,6 @@ const trainerImages = [
   "/edfirst-data/trainer/trainer_9.png"
 ];
 
-const bilingualGalleryImages = [
-  "/edfirst-data/bilingual_books/bb1.png",
-  "/edfirst-data/bilingual_books/bb2.png",
-  "/edfirst-data/bilingual_books/bb3.png"
-];
-
-const supplementaryBooksGalleryImages = [
-  "/edfirst-data/supplementary_books/sb1.png",
-  "/edfirst-data/supplementary_books/sb2.png",
-  "/edfirst-data/supplementary_books/sb3.png"
-  // Add more images as needed
-];
-
 const WorkSection = () => {
   const workCategories = [
     {
@@ -161,43 +138,6 @@ const WorkSection = () => {
           description: "Innovative tools and methods for enhanced learning experiences"
         }
       ]
-    },
-    {
-      title: "Educational Resources",
-      icon: BookOpen, 
-      color: "educational-blue",
-      items: [
-        {
-          name: "Science for Little Learners",
-          image: "/edfirst-data/ed426868-d309-4bcf-a37f-a4f4e6ab601c.png",
-          description: "Engaging science curriculum designed for young learners"
-        },
-        {
-          name: "Fun with Grammar",
-          image: "/edfirst-data/191a6a71-b3f4-4a0c-9054-320c59dacd8e.png", 
-          description: "Interactive grammar learning materials for Grade 4 students"
-        },
-        {
-          name: "Word Search Activities",
-          image: "/edfirst-data/298f05da-de21-4e91-9ec0-952064730f0a.png",
-          description: "Level-1 word search puzzles for vocabulary development"
-        }
-      ]
-    },
-    {
-      title: "Publications",
-      icon: FileText,
-      color: "accent",
-      items: [
-        {
-          name: "Supplementary Books",
-          description: "Comprehensive educational materials supporting curriculum objectives"
-        },
-        {
-          name: "Bilingual Books/ Multilingual Books", 
-          description: "Multi-language educational resources promoting inclusive learning"
-        }
-      ]
     }
   ];
 
@@ -211,14 +151,11 @@ const WorkSection = () => {
     }
   };
 
-  const [galleryOpen, setGalleryOpen] = useState<null | "supplementary" | "bilingual">(null);
   const [lecGalleryOpen, setLecGalleryOpen] = useState(false);
   const [awarenessGalleryOpen, setAwarenessGalleryOpen] = useState(false);
   const [pedagogicalGalleryOpen, setPedagogicalGalleryOpen] = useState(false);
   const [trainingGalleryOpen, setTrainingGalleryOpen] = useState(false);
   const [trainerGalleryOpen, setTrainerGalleryOpen] = useState(false);
-  const [bilingualGalleryOpen, setBilingualGalleryOpen] = useState(false);
-  const [supplementaryBooksGalleryOpen, setSupplementaryBooksGalleryOpen] = useState(false);
 
   // For full image modal
   const [fullImageSrc, setFullImageSrc] = useState<string | null>(null);
@@ -394,62 +331,6 @@ const WorkSection = () => {
                         </div>
                       );
                     }
-                    // Supplementary Books gallery
-                    if (
-                      category.title === "Publications" &&
-                      item.name === "Supplementary Books"
-                    ) {
-                      return (
-                        <div key={itemIndex} className="shadow-medium hover:shadow-strong transition-all duration-300 border-0 bg-gradient-to-br from-primary/20 to-primary-light/30 hover:scale-105 group rounded-lg p-6 flex flex-col items-center">
-                          <div
-                            className="mb-4 overflow-hidden rounded-lg cursor-pointer w-full"
-                            onClick={() => setSupplementaryBooksGalleryOpen(true)}
-                          >
-                            <img
-                              src={supplementaryBooksGalleryImages[0]}
-                              alt="Supplementary Book"
-                              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="space-y-3 text-center">
-                            <h4 className="text-lg font-bold text-primary leading-tight">
-                              {item.name}
-                            </h4>
-                            <p className="text-muted-foreground leading-relaxed">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    }
-                    // Bilingual Books/Multilingual Books gallery
-                    if (
-                      category.title === "Publications" &&
-                      item.name === "Bilingual Books/ Multilingual Books"
-                    ) {
-                      return (
-                        <div key={itemIndex} className="shadow-medium hover:shadow-strong transition-all duration-300 border-0 bg-gradient-to-br from-primary/20 to-primary-light/30 hover:scale-105 group rounded-lg p-6 flex flex-col items-center">
-                          <div
-                            className="mb-4 overflow-hidden rounded-lg cursor-pointer w-full"
-                            onClick={() => setBilingualGalleryOpen(true)}
-                          >
-                            <img
-                              src={bilingualGalleryImages[0]}
-                              alt="Bilingual/Multilingual Book"
-                              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                          </div>
-                          <div className="space-y-3 text-center">
-                            <h4 className="text-lg font-bold text-primary leading-tight">
-                              {item.name}
-                            </h4>
-                            <p className="text-muted-foreground leading-relaxed">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    }
                     // Default rendering for other items
                     return (
                       <Card
@@ -494,7 +375,17 @@ const WorkSection = () => {
                 educational outcomes in your institution. Let us work together to raise better schools and create lasting impact.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button variant="accent" size="lg" className="group">
+                <Button
+                  variant="accent"
+                  size="lg"
+                  className="group"
+                  onClick={() => {
+                    const el = document.getElementById("resources");
+                    if (el) {
+                      window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
+                    }
+                  }}
+                >
                   <Languages className="group-hover:scale-110 transition-transform" />
                   View Resources
                 </Button>
@@ -613,70 +504,6 @@ const WorkSection = () => {
         </div>
       )}
 
-      {/* Supplementary Books Gallery Modal */}
-      {supplementaryBooksGalleryOpen && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center">
-          <div
-            className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-            style={{
-              maxHeight: "80vh",
-              overflowY: "auto"
-            }}
-          >
-            <button
-              className="absolute top-2 right-2 text-black text-xl font-bold"
-              onClick={() => setSupplementaryBooksGalleryOpen(false)}
-              aria-label="Close Gallery"
-            >
-              ×
-            </button>
-            <h2 className="text-xl font-semibold mb-4 text-center">Supplementary Books Gallery</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {supplementaryBooksGalleryImages.map((src, idx) => (
-                <div key={idx} className="rounded overflow-hidden shadow cursor-pointer" onClick={() => setFullImageSrc(src)}>
-                  <img
-                    src={src}
-                    alt={`Supplementary Book ${idx + 1}`}
-                    width={200}
-                    height={250}
-                    className="object-cover w-full h-48"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Bilingual/Multilingual Books Gallery Modal */}
-      {galleryOpen === "bilingual" && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center">
-          <div className="bg-white rounded-lg p-6 max-w-3xl w-full relative" style={{ maxHeight: "80vh", overflowY: "auto" }}>
-            <button
-              className="absolute top-2 right-2 text-black text-xl font-bold"
-              onClick={() => setGalleryOpen(null)}
-              aria-label="Close Gallery"
-            >
-              ×
-            </button>
-            <h2 className="text-xl font-semibold mb-4 text-center">Bilingual/Multilingual Books Gallery</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {bilingualImages.map((src, idx) => (
-                <div key={idx} className="rounded overflow-hidden shadow cursor-pointer" onClick={() => setFullImageSrc(src)}>
-                  <img
-                    src={src}
-                    alt={`Bilingual/Multilingual Book ${idx + 1}`}
-                    width={200}
-                    height={250}
-                    className="object-cover w-full h-48"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Training Gallery Modal */}
       {trainingGalleryOpen && (
         <div className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center">
@@ -736,41 +563,6 @@ const WorkSection = () => {
                   <img
                     src={src}
                     alt={`Trainer Workshop ${idx + 1}`}
-                    width={200}
-                    height={250}
-                    className="object-cover w-full h-48"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Bilingual Books/Multilingual Books Gallery Modal */}
-      {bilingualGalleryOpen && (
-        <div className="fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center">
-          <div
-            className="bg-white rounded-lg p-6 max-w-3xl w-full relative"
-            style={{
-              maxHeight: "80vh",
-              overflowY: "auto"
-            }}
-          >
-            <button
-              className="absolute top-2 right-2 text-black text-xl font-bold"
-              onClick={() => setBilingualGalleryOpen(false)}
-              aria-label="Close Gallery"
-            >
-              ×
-            </button>
-            <h2 className="text-xl font-semibold mb-4 text-center">Bilingual/Multilingual Books Gallery</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {bilingualGalleryImages.map((src, idx) => (
-                <div key={idx} className="rounded overflow-hidden shadow cursor-pointer" onClick={() => setFullImageSrc(src)}>
-                  <img
-                    src={src}
-                    alt={`Bilingual/Multilingual Book ${idx + 1}`}
                     width={200}
                     height={250}
                     className="object-cover w-full h-48"

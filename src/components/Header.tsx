@@ -26,10 +26,9 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
 
   const topLevelItems = [
     { id: "work", label: "What We Do?" },
+    { id: "resources", label: "Resources" },
     { id: "offerings", label: "Offerings" },
-    { id: "feedback", label: "Feedback" },
-    { id: "testimonials", label: "Testimonials" },
-    { id: "registration", label: "Registration Certifications/Partner" },
+    { id: "gallery", label: "Gallery" },
   ];
 
   const aboutUsItems = [
@@ -39,6 +38,67 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
     { id: "careers", label: "Careers" },
     { id: "contact", label: "Contact" },
   ];
+
+  const otherItems = [
+    { id: "feedback", label: "Feedback" },
+    { id: "testimonials", label: "Testimonials" },
+    { id: "registration", label: "Registration Certifications/Partner" },
+  ];
+
+  const renderDesktopDropdown = (
+    label: string,
+    items: { id: string; label: string }[]
+  ) => (
+    <NavigationMenuItem>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="text-sm px-3 py-1.5 group" variant="ghost">
+            {label}
+            <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="bottom" align="end" className="p-3">
+          <div className="space-y-2.5">
+            {items.map((item) => (
+              <DropdownMenuItem key={item.id} asChild>
+                <Button
+                  variant={activeSection === item.id ? "default" : "ghost"}
+                  className="w-full justify-start py-2"
+                  onClick={() => onSectionChange(item.id)}
+                >
+                  {item.label}
+                </Button>
+              </DropdownMenuItem>
+            ))}
+          </div>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </NavigationMenuItem>
+  );
+
+  const renderMobileGroup = (
+    label: string,
+    items: { id: string; label: string }[]
+  ) => (
+    <div className="grid gap-1">
+      <div className="text-sm font-medium text-muted-foreground px-2 py-1">
+        {label}
+      </div>
+      {items.map((item) => (
+        <Button
+          key={item.id}
+          variant={activeSection === item.id ? "default" : "ghost"}
+          onClick={() => {
+            onSectionChange(item.id);
+            setIsMobileMenuOpen(false);
+          }}
+          className="justify-start"
+        >
+          {item.label}
+        </Button>
+      ))}
+    </div>
+  );
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b shadow-soft">
@@ -69,33 +129,9 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
                 </NavigationMenuItem>
 
                 {/* About Us dropdown */}
-                <NavigationMenuItem>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button className="text-sm px-3 py-1.5 group" variant="ghost">
-                        About Us
-                        <ChevronDown className="ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent side="bottom" align="end" className="p-3">
-                      <div className="space-y-2.5">
-                        {aboutUsItems.map((item) => (
-                          <DropdownMenuItem key={item.id} asChild>
-                            <Button
-                              variant={activeSection === item.id ? "default" : "ghost"}
-                              className="w-full justify-start py-2"
-                              onClick={() => onSectionChange(item.id)}
-                            >
-                              {item.label}
-                            </Button>
-                          </DropdownMenuItem>
-                        ))}
-                      </div>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </NavigationMenuItem>
+                {renderDesktopDropdown("About Us", aboutUsItems)}
 
-                {/* Other top-level items */}
+                {/* Top-level items */}
                 {topLevelItems.map((item) => (
                   <NavigationMenuItem key={item.id}>
                     <Button
@@ -107,6 +143,9 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
                     </Button>
                   </NavigationMenuItem>
                 ))}
+
+                {/* Other dropdown */}
+                {renderDesktopDropdown("Others", otherItems)}
               </NavigationMenuList>
             </NavigationMenu>
           </nav>
@@ -139,26 +178,9 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
               </Button>
 
               {/* About Us group */}
-              <div>
-                <div className="text-sm font-medium text-muted-foreground px-2 py-1">
-                  About Us
-                </div>
-                {aboutUsItems.map((item) => (
-                  <Button
-                    key={item.id}
-                    variant={activeSection === item.id ? "default" : "ghost"}
-                    onClick={() => {
-                      onSectionChange(item.id);
-                      setIsMobileMenuOpen(false);
-                    }}
-                    className="justify-start"
-                  >
-                    {item.label}
-                  </Button>
-                ))}
-              </div>
+              {renderMobileGroup("About Us", aboutUsItems)}
 
-              {/* Other top-level items */}
+              {/* Top-level items */}
               {topLevelItems.map((item) => (
                 <Button
                   key={item.id}
@@ -172,6 +194,9 @@ const Header = ({ activeSection, onSectionChange }: HeaderProps) => {
                   {item.label}
                 </Button>
               ))}
+
+              {/* Other group */}
+              {renderMobileGroup("Other", otherItems)}
             </nav>
           </div>
         )}

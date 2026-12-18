@@ -5,7 +5,9 @@ import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import AdvisorySection from "@/components/sections/AdvisorySection";
 import WorkSection from "@/components/sections/WorkSection";
+import ResourcesSection from "@/components/sections/ResourcesSection";
 import OfferingsSection from "@/components/sections/OfferingsSection";
+import GallerySection from "@/components/sections/GallerySection";
 import SupportSection from "@/components/sections/SupportSection";
 import CareersSection from "@/components/sections/CareersSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -42,7 +44,9 @@ const Index = () => {
       "about",
       "advisory",
       "work",
+      "resources",
       "offerings",
+      "gallery",
       "support",
       "careers",
       "feedback",
@@ -111,7 +115,9 @@ const Index = () => {
         <AboutSection />
         <AdvisorySection />
         <WorkSection />
+        <ResourcesSection />
         <OfferingsSection />
+        <GallerySection />
         <SupportSection />
         <CareersSection />
         <FeedbackSection />
